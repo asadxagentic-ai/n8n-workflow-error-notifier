@@ -1,0 +1,69 @@
+{
+  "name": "Workflow Error Notifier",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a40b00b1-c45d-489b-966d-721d5b272d43",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "m.asadullah95e@gmail.com",
+        "subject": "={{ \"Workflow failed: \" + $json.workflow.name }}",
+        "emailType": "text",
+        "message": "={{ \"Workflow: \" + $json.workflow.name + \"\\nError: \" + $json.execution.error.message + \"\\nExecution URL: \" + $json.execution.url }}",
+        "options": {}
+      },
+      "id": "76b1b2bb-3c37-42aa-a03f-542ab99c83f2",
+      "name": "Send Error Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "webhookId": "7219b7b8-f7ae-4c4f-baff-961b2343da39",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "REPLACE_WITH_YOUR_CREDENTIAL_NAME"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Error Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "c924bde5-fbc9-426d-913e-dabd366fa303",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "instanceId": "YOUR_INSTANCEID_HERE"
+  },
+  "nodeGroups": [],
+  "id": "aYQLqd0WKLCfP68i",
+  "tags": []
+}
